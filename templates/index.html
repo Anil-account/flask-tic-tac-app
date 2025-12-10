@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tic Tac Toe - Flask</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<h1>Tic Tac Toe</h1>
+<div id="status"></div>
+<div id="board" class="board">
+{% for i in range(9) %}
+<div class="cell" data-idx="{{ i }}">{{ state.board[i] }}</div>
+{% endfor %}
+</div>
+<div class="controls">
+<button id="reset">Restart</button>
+</div>
+<p class="note">Two players: X goes first. Play on the same keyboard.</p>
+</div>
+
+
+<script>
+async function postJSON(url, payload){
+const res = await fetch(url, {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify(payload)
+});
+return res.json();
+}
+
+
+function render(state){
+const cells = document.querySelectorAll('.cell');
+cells.forEach((c, i) => c.textContent = state.board[i]);
+const status = document.getElementById('status');
+if(state.winner){
+status.textContent = state.winner === 'Draw' ? 'Draw!' : (state.winner + ' wins!');
+} else {
+status.textContent = state.turn + "'s turn";
+}
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+render({{ state|tojson }});
+
+
+document.getElementById('board').addEventListener('click', async (e) => {
+const cell = e.target.closest('.cell');
+if(!cell) return;
+const idx = cell.dataset.idx;
+const state = await postJSON('/move', {idx});
+render(state);
+});
+
+
+document.getElementById('reset').addEventListener('click', async () => {
+const state = await postJSON('/reset', {});
+render(state);
+});
+});
+</script>
+</body>
+</html>

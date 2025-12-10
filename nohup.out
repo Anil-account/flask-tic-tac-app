@@ -1,0 +1,23 @@
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://10.0.2.15:5002
+Press CTRL+C to quit
+127.0.0.1 - - [08/Dec/2025 17:19:03] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [08/Dec/2025 17:19:03] "GET /static/style.css HTTP/1.0" 200 -
+127.0.0.1 - - [08/Dec/2025 17:19:03] "GET /favicon.ico HTTP/1.0" 404 -
+127.0.0.1 - - [08/Dec/2025 17:30:23] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [08/Dec/2025 17:30:23] "GET /static/style.css HTTP/1.0" 200 -
+127.0.0.1 - - [08/Dec/2025 17:30:23] "GET /favicon.ico HTTP/1.0" 404 -
+127.0.0.1 - - [08/Dec/2025 17:45:54] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [08/Dec/2025 17:45:54] "GET /static/style.css HTTP/1.0" 200 -
+127.0.0.1 - - [08/Dec/2025 17:45:54] "GET /favicon.ico HTTP/1.0" 404 -
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5003
+ * Running on http://10.0.2.15:5003
+Press CTRL+C to quit
+127.0.0.1 - - [10/Dec/2025 07:08:39] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [10/Dec/2025 07:08:39] "GET /static/style.css HTTP/1.0" 200 -
